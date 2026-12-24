@@ -53,6 +53,14 @@ npm run lint      # Run ESLint
 npm run typecheck # Run TypeScript type checking
 ```
 
+## Project structure
+
+```
+components/     React page sections (Hero, About, Features, etc.)
+lib/            Supabase client
+assets/         Images and static assets
+```
+
 ## Build
 
 ```bash
