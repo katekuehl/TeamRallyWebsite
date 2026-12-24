@@ -1,103 +1,79 @@
-# TeamRally Website
+# TeamRally
 
-The marketing and waitlist website for TeamRally, a community platform for finding local sports players, teams, games, and events.
+**Play more. Meet people. Build community.**
 
-**Live site:** [TeamRally](https://team-rally-website.vercel.app).
+[Visit the live website](https://team-rally-website.vercel.app)
 
-The site is built with React, TypeScript, Vite, Tailwind CSS, Supabase, and Formspree.
+TeamRally is a community platform concept for finding local sports players, teams, pickup games, leagues, tournaments, and events. This repository contains the public landing page and the waitlist/contact experience for the project; it is not the TeamRally mobile or full product application.
 
-## Features
+![TeamRally app preview](https://i.postimg.cc/431tVn9Q/Group-1000002564.png)
 
-- Responsive landing page
-- About, benefits, features, and how-it-works sections
-- Waitlist registration modal
-- Formspree waitlist submission
-- Beta tester interest collection
-- Supabase client integration
-- SEO metadata and structured data
-- Mobile-friendly navigation and scroll controls
+## What the site showcases
 
-## Requirements
+- Discover nearby games, leagues, tournaments, and sports events.
+- Connect with players based on sports, interests, skill level, and availability.
+- Find a team or recruit players.
+- Coordinate with other players and follow a sports community.
+- Explore RallyMarket, a concept for buying, selling, trading, or donating sports equipment.
+- Join the waitlist or send the TeamRally team a message.
+
+## Technology
+
+- React 18 and TypeScript
+- Vite
+- Tailwind CSS
+- Lucide icons
+- Formspree for the waitlist and contact forms
+
+## Run locally
+
+### Requirements
 
 - Node.js 18 or newer
 - npm
 
-## Setup
-
-1. Install dependencies:
+### Install and start
 
 ```bash
 npm install
-```
-
-2. Create a `.env` file:
-
-```dotenv
-VITE_SUPABASE_URL=your-supabase-url
-VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-```
-
-3. Start the development server:
-
-```bash
 npm run dev
 ```
 
-The Vite development URL is usually `http://localhost:5173`.
+Vite prints the local development URL after startup (typically `http://localhost:5173`).
 
-## Scripts
+## Available scripts
 
-```bash
-npm run dev       # Start the development server
-npm run build     # Create a production build
-npm run preview   # Preview the production build
-npm run lint      # Run ESLint
-npm run typecheck # Run TypeScript type checking
-```
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Create the production build in `dist/`. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run lint` | Run ESLint. |
+| `npm run typecheck` | Run the TypeScript check for the app. |
 
-## Project structure
+## Forms and configuration
 
-```
-components/     React page sections (Hero, About, Features, etc.)
-lib/            Supabase client
-assets/         Images and static assets
-```
+The waitlist form collects a name, email, state, age, sports and hobby interests, and beta-testing interest. The contact form collects a name, email, and message. Both forms currently submit to Formspree from `components/Waitlist.tsx` and `components/Contact.tsx`.
 
-## Build
+Before deploying your own copy, configure those forms with a Formspree endpoint you control and ensure your privacy information matches the data collected.
+
+A Supabase client helper is present in `lib/supabase.ts` and expects `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` if imported. The current landing page does not use that helper for its forms, so Supabase credentials are not needed to run the page as it is currently wired.
+
+## Build and deploy
+
+Create a production build with:
 
 ```bash
 npm run build
 ```
 
-The generated site is written to `dist/`.
+The static output is written to `dist/`. Deploy that directory with a static host such as Vercel, Netlify, or Cloudflare Pages. The live site currently uses Vercel.
 
-## Waitlist submissions
+## Project layout
 
-Waitlist submissions are sent to Formspree from `components/Waitlist.tsx`.
-
-The form collects:
-
-- Name
-- Email address
-- State
-- Age
-- Hobbies and sports interests
-- Beta testing interest
-
-Replace the Formspree endpoint before deploying if you do not control the existing form.
-
-## Supabase configuration
-
-The application initializes a Supabase client in `lib/supabase.ts`.
-
-Both `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are required.
-
-## Deployment
-
-Deploy the contents of `dist/` to a static hosting provider. Configure environment variables in the hosting platform before building.
-
-Examples include Vercel, Netlify, Cloudflare Pages, and GitHub Pages.
-
-## License
-
-A license is not currently included.
+```text
+components/  Landing page sections, forms, and UI components
+lib/         Shared client helpers
+assets/      Project assets
+public/      Static files served as-is
+```
