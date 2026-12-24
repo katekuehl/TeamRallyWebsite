@@ -2,6 +2,8 @@
 
 The marketing and waitlist website for TeamRally, a community platform for finding local sports players, teams, games, and events.
 
+**Live site:** [TeamRally](https://team-rally-website.vercel.app).
+
 The site is built with React, TypeScript, Vite, Tailwind CSS, Supabase, and Formspree.
 
 ## Features
